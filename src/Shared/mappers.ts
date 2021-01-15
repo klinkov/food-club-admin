@@ -9,6 +9,8 @@ import City from "../Entities/City";
 import Manager from "../Entities/Account";
 import { Log } from "../Entities/Log";
 import Brand from "../Entities/Brand";
+import RestaurantType from "../Entities/RestaurantType";
+import { DishType } from "../Entities/DishType";
 
 
 export function mapNewsSources(data: any[]) {
@@ -127,3 +129,15 @@ export function mapClient(item: any): Client {
         avatarSrc: item.avatarSrc
     });
 }
+
+export function mapRestaurantType(data: any[]) {
+    return data.map((item: any) => {
+        return new RestaurantType(item.id, item.name);
+    });
+}
+export function mapDishType(data: any[]) {
+    return data.map((item: any) => {
+        return new DishType(item);
+    });
+}
+

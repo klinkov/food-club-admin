@@ -1,0 +1,33 @@
+import Api from '.';
+import { IRequestResponse } from './index';
+import { IDishType } from '../Shared/interfaces';
+
+class DishType extends Api {
+    ENDPOINT = 'dish-type'
+
+    create(data: IDishType) {
+        return this.post(this.ENDPOINT, data);
+    }
+
+    edit(id: number, data: IDishType) {
+        return this.put(`${this.ENDPOINT}/${id}`, data);
+    }
+
+    remove(id: number) {
+        return this.delete(`${this.ENDPOINT}/${id}`);
+    }
+
+    getList(page: number | null = null): Promise<IRequestResponse> {
+        return this.get(`${this.ENDPOINT}`, {
+            page
+        });
+    }
+
+    getOne(id: number): Promise<IRequestResponse> {
+        return this.get(`${this.ENDPOINT}/${id}`);
+    }
+}
+
+const dT = new DishType();
+
+export default dT;

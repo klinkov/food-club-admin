@@ -13,8 +13,9 @@ import EditStoreObject from '../Pages/EditStoreObject';
 import StoreObjectList from '../Pages/StoreObjectList';
 import NewsCategoryList from '../Pages/NewsCategoryList';
 import RequestList from '../Pages/RequestList';
-import EditNewsCategory from '../Pages/EditNewsCategory';
-import AddNewsCategory from '../Pages/AddNewsCategory';
+import EditRestaurantType from '../Pages/EditRestaurantType';
+import AddRestaurantType from '../Pages/AddRestaurantType';
+import RestaurantTypeList from '../Pages/RestaurantTypeList';
 import AddNews from '../Pages/AddNews';
 import EditNews from '../Pages/EditNews';
 import NewsList from '../Pages/NewsList';
@@ -27,6 +28,9 @@ import RequestListByClient from '../Pages/RequestListByClient';
 import StaticRoadHelp from '../Pages/StaticRoadHelp';
 import StaticTuning from '../Pages/StaticTuning';
 import LogList from '../Pages/LogList';
+import EditDishType from '../Pages/EditDishType';
+import AddDishType from '../Pages/AddDishType';
+import DishTypeList from '../Pages/DishTypeList';
 
 export default () => {
     return (
@@ -39,6 +43,10 @@ export default () => {
             <Route path={Routes.EDIT_STATIC_TUNNING} component={StaticTuning} />
             <Route path={Routes.NEWS_CREATE} component={AddNews} />
             <Route path={`${Routes.NEWS_EDIT}:newsId`} component={EditNews} />
+            <Route path={Routes.DISH_TYPE_CREATE} component={AddDishType} />
+            <Route path={Routes.DISH_TYPE_EDIT()} component={EditDishType} />
+            <Route path={Routes.DISH_TYPE_LIST} component={DishTypeList} />
+            <Route path={`${Routes.NEWS_EDIT}:newsId`} component={EditNews} />
             <Route path={`${Routes.ADMIN_EDIT}:adminId`} component={EditAdmin} />
             <Route path={Routes.BRAND_LIST} component={BrandList} />
             <Route path={Routes.NEWS_LIST} component={NewsList} />
@@ -50,8 +58,9 @@ export default () => {
             {/* <Route path={Routes.STORE_OBJECT_CREATE} component={AddStoreObject} /> */}
             <Route path={`${Routes.STORE_OBJECT_EDIT}:storeObjectId`} component={EditStoreObject} />
             <Route path={Routes.STORE_OBJECT_LIST} component={StoreObjectList} />
-            <Route path={Routes.NEWS_CATEGORY_CREATE} component={AddNewsCategory} />
-            <Route path={`${Routes.NEWS_CATEGORY_EDIT}:newsCategoryId`} component={EditNewsCategory} />
+            <Route path={Routes.RESTAURANT_TYPE_CREATE} component={AddRestaurantType} />
+            <Route path={Routes.RESTAURANT_TYPE_LIST} component={RestaurantTypeList} />
+            <Route path={`${Routes.RESTAURANT_TYPE_EDIT}:restaurantTypeId`} component={EditRestaurantType} />
             <Route path={Routes.NEWS_CATEGORY_LIST} component={NewsCategoryList} />
             <Route path={Routes.NEWS_SOURCE_CREATE} component={AddNewsSource} />
             <Route path={`${Routes.NEWS_SOURCE_EDIT}:newsSourceId`} component={EditNewsSource} />

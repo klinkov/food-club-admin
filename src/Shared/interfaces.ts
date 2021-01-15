@@ -24,3 +24,12 @@ export interface IStoreObjectEdit {
     isHaveNewAuto: boolean;
     isHaveCommission: boolean
 }
+
+export interface IRestaurantTypeEdit {
+    name: string;
+}
+
+export interface IDishType {
+    name: string;
+    brandId: number;
+}

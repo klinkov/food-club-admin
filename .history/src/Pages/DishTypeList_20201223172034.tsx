@@ -1,0 +1,68 @@
+import React from 'react';
+import { connect } from 'react-redux';
+import { getList, remove } from '../Actions/dishType';
+import DishTypeList from '../Components/DishType/List';
+import Routes from '../Shared/routes';
+import { DishType } from '../Entities/DishType';
+
+interface IProps {
+    isLoading: boolean;
+    error: string;
+    list: DishType[];
+    getList: () => void;
+    remove: (nId: number) => void;
+    history: any;
+}
+
+interface IState {
+    isLoading: boolean;
+    isLogin: boolean;
+}
+
+class RestaurantTypeListPage extends React.Component<IProps, IState> {
+
+    async componentDidMount() {
+        await this.props.getList();
+    }
+
+    onRemove = async (nId: number) => {
+        await this.props.remove(nId);
+        this.props.history.goBack();
+    }
+
+    onAdd = () => {
+        this.props.history.push(Routes.RESTAURANT_TYPE_CREATE);
+    }
+
+    render() {
+        const { error, isLoading, list } = this.props;
+        return (
+            <DishTypeList
+                error={error}
+                list={list}
+                onAdd={this.onAdd}
+                onRemove={this.onRemove}
+            />
+        );
+    }
+}
+
+function bindAction(dispatch: any) {
+    return {
+        getList: (page?: number) => dispatch(getList()),
+        remove: (nId: number) => dispatch(remove(nId))
+    };
+}
+
+const mapStateToProps = (state: any) => {
+    return {
+        isLoading: state.restaurantType.isLoading,
+        list: state.restaurantType.list,
+        error: state.restaurantType.error
+    }
+}
+
+export default connect(
+    mapStateToProps,
+    bindAction
+)(RestaurantTypeListPage);

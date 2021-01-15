@@ -2,7 +2,7 @@ import { BaseEntity } from "./BaseEntity";
 
 export default class Brand extends BaseEntity {
 
-    constructor(id: number, private name: string) {
+    constructor(id: number, public name: string) {
         super(id);
     }
 

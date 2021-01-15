@@ -39,7 +39,7 @@ class Container extends React.Component<IProps, IState> {
     render() {
         const { children } = this.props;
         return (<>
-            <header className="app-header"><a className="app-header__logo" href="index.html">Avtodel</a>
+            <header className="app-header"><a className="app-header__logo" href="index.html">Food club</a>
                 <a className="app-sidebar__toggle" href="#" data-toggle="sidebar" aria-label="Hide Sidebar"></a>
                 <ul className="app-nav">
                     {/* <li className="app-search">
@@ -133,6 +133,34 @@ class Container extends React.Component<IProps, IState> {
                             <li><Link
                                 className="treeview-item"
                                 to={Routes.BRAND_LIST}
+                            ><i className="icon fa fa-circle-o"></i> Список</Link></li>
+                        </ul>
+                    </li>
+                    <li className={this.state.expanded === 'restaurantType' ? 'treeview is-expanded' : 'treeview'}><a onClick={() => this.click('restaurantType')} className="app-menu__item" href="#" data-toggle="treeview">
+                        <i className="app-menu__icon fa fa-th-list"></i>
+                        <span className="app-menu__label">Типы ресторанов</span><i className="treeview-indicator fa fa-angle-right"></i></a>
+                        <ul className="treeview-menu">
+                            <li><Link
+                                className="treeview-item"
+                                to={Routes.RESTAURANT_TYPE_CREATE}
+                            ><i className="icon fa fa-ircle-o"></i> Добавить</Link></li>
+                            <li><Link
+                                className="treeview-item"
+                                to={Routes.RESTAURANT_TYPE_LIST}
+                            ><i className="icon fa fa-circle-o"></i> Список</Link></li>
+                        </ul>
+                    </li>
+                    <li className={this.state.expanded === 'dishType' ? 'treeview is-expanded' : 'treeview'}><a onClick={() => this.click('dishType')} className="app-menu__item" href="#" data-toggle="treeview">
+                        <i className="app-menu__icon fa fa-th-list"></i>
+                        <span className="app-menu__label">Типы блюд</span><i className="treeview-indicator fa fa-angle-right"></i></a>
+                        <ul className="treeview-menu">
+                            <li><Link
+                                className="treeview-item"
+                                to={Routes.DISH_TYPE_CREATE}
+                            ><i className="icon fa fa-ircle-o"></i> Добавить</Link></li>
+                            <li><Link
+                                className="treeview-item"
+                                to={Routes.DISH_TYPE_LIST}
                             ><i className="icon fa fa-circle-o"></i> Список</Link></li>
                         </ul>
                     </li>

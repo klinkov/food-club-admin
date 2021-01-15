@@ -7,6 +7,12 @@ export default {
     NEWS_CREATE: '/news/create',
     NEWS_EDIT: '/news/edit/',
     NEWS_LIST: '/news/list',
+    RESTAURANT_TYPE_CREATE: '/restaurant-type/create',
+    RESTAURANT_TYPE_EDIT: '/restaurant-type/edit/',
+    RESTAURANT_TYPE_LIST: '/restaurant-type/list',
+    DISH_TYPE_CREATE: '/dish-type/create',
+    DISH_TYPE_EDIT: (dId: number | string = ':dishTypeId') => `/dish-type/edit/${dId}`,
+    DISH_TYPE_LIST: '/dish-type/list',
     BRAND_LIST: '/brand/list',
     NOTIFICATION_LIST: '/notification/client/',
     NEWS_LIST_BY_STORE_OBJECT: `/news/storeObjects/`,
@@ -25,5 +31,6 @@ export default {
     PRIVACY: '/privacy',
     EDIT_STATIC_TUNNING: '/static/tunning',
     EDIT_STATIC_ROAD_HELP: '/static/road-help',
-    APP_ERROR_LOG: '/app/log/'
+    APP_ERROR_LOG: '/app/log/',
+    NOT_FOUND: '/notFound',
 }
