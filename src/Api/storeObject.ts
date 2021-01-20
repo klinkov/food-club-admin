@@ -18,5 +18,5 @@ class StoreObject extends Api {
 }
 
 const storeObject = new StoreObject();
-
+// 
 export default storeObject;
