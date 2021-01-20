@@ -3,7 +3,7 @@ import { IRequestResponse } from './index';
 import { IRestaurantTypeEdit } from '../Shared/interfaces';
 
 class RestaurantType extends Api {
-    ENDPOINT = 'restaurant-type'
+    ENDPOINT = 'place-type'
 
     create(data: IRestaurantTypeEdit) {
         return this.post(this.ENDPOINT, data);
