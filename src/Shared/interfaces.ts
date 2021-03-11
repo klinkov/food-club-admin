@@ -22,7 +22,9 @@ export interface IStoreObjectEdit {
     isHaveTradeIn: boolean;
     isHaveTestDrive: boolean;
     isHaveNewAuto: boolean;
-    isHaveCommission: boolean
+    isHaveCommission: boolean;
+    isVisible: boolean;
+    isVisibleIOS: boolean;
 }
 
 export interface IRestaurantTypeEdit {
